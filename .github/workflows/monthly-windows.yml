@@ -8,13 +8,18 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         cxx-standard: [ 98, 11, 23 ]
         use_float: [ OFF, ON ]
         generator: [ "NMake Makefiles", "Visual Studio 17 2022" ]
+        include:
+          - generator: "NMake Makefiles"
+            runner: windows-latest
+          - generator: "Visual Studio 17 2022"
+            runner: windows-2022
 
     steps:
       - uses: actions/checkout@v4
